@@ -10,7 +10,7 @@
       "icon": "fa-star",
       "onSave": {
         "type": "controller",
-        "endpoint": "music_service/volfav",
+        "endpoint": "music_service/volumio_favs",
         "method": "saveGeneralSettings"
       },
       "saveButton": {
@@ -29,7 +29,7 @@
           "type": "text",
           "label": "TRANSLATE.BROWSE_TITLE",
           "doc": "TRANSLATE.BROWSE_TITLE_DOC",
-          "value": "All Favorites"
+          "value": "Volumio Favs"
         },
         {
           "id": "layoutMode",
@@ -108,7 +108,7 @@
       "icon": "fa-music",
       "onSave": {
         "type": "controller",
-        "endpoint": "music_service/volfav",
+        "endpoint": "music_service/volumio_favs",
         "method": "saveSourceSettings"
       },
       "saveButton": {
@@ -183,7 +183,7 @@
       "icon": "fa-globe",
       "onSave": {
         "type": "controller",
-        "endpoint": "music_service/volfav",
+        "endpoint": "music_service/volumio_favs",
         "method": "saveWebManagerSettings"
       },
       "saveButton": {
@@ -228,7 +228,7 @@
       "icon": "fa-folder-open",
       "onSave": {
         "type": "controller",
-        "endpoint": "music_service/volfav",
+        "endpoint": "music_service/volumio_favs",
         "method": "manageAlbumsFromSettings"
       },
       "saveButton": {

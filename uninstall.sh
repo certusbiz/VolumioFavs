@@ -1,4 +1,4 @@
 #!/bin/bash
 
-echo "Uninstalling VolFav (All Favorites) plugin..."
+echo "Uninstalling VolumioFavs (volumio_favs) plugin..."
 echo "pluginuninstallend"

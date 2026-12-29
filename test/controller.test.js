@@ -64,8 +64,8 @@ function loadControllerWithMocks() {
 }
 
 test('ControllerVolfav lifecycle, browse, explodeUri, and settings work end-to-end', async () => {
-  const ControllerVolfav = loadControllerWithMocks();
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volfav-ctrl-'));
+  const ControllerVolumioFavs = loadControllerWithMocks();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volumio-favs-ctrl-'));
   const configFile = path.join(root, 'config.json');
   fs.copyFileSync(path.join(__dirname, '..', 'config.json'), configFile);
 
@@ -101,7 +101,7 @@ test('ControllerVolfav lifecycle, browse, explodeUri, and settings work end-to-e
     }
   };
 
-  const ctrl = new ControllerVolfav(mockContext);
+  const ctrl = new ControllerVolumioFavs(mockContext);
   await ctrl.onVolumioStart();
   // Use ephemeral port so test never collides with local processes
   ctrl.config.set('webManagerPort', 0);
@@ -109,14 +109,14 @@ test('ControllerVolfav lifecycle, browse, explodeUri, and settings work end-to-e
 
   try {
     assert.equal(browseSources.length, 1);
-    assert.equal(browseSources[0].name, 'All Favorites');
+    assert.equal(browseSources[0].name, 'Volumio Favs');
 
     await ctrl.manageAlbumsFromSettings({
       addAlbumUri: 'albums://Coltrane/Blue%20Train',
       removeAlbumUri: { value: '' }
     });
 
-    const nav = await ctrl.handleBrowseUri('music_service/volfav');
+    const nav = await ctrl.handleBrowseUri('music_service/volumio_favs');
     const albumItem = nav.navigation.lists[0].items[0];
     assert.equal(albumItem.title, 'Blue Train');
 

@@ -1,7 +1,7 @@
 {
   "browseTitle": {
     "type": "string",
-    "value": "All Favorites"
+    "value": "Volumio Favs"
   },
   "layoutMode": {
     "type": "string",

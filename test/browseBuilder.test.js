@@ -63,7 +63,7 @@ test('encodePlayUri and decodePlayUri round-trip album URIs', () => {
     targetUri: 'albums://Miles%20Davis/Kind%20of%20Blue',
     service: 'mpd'
   });
-  assert.equal(decodePlayUri('music_service/volfav/other'), null);
+  assert.equal(decodePlayUri('music_service/volumio_favs/other'), null);
 });
 
 test('buildNavigation renders sections layout with play-on-tap albums and grid support', () => {
@@ -77,7 +77,7 @@ test('buildNavigation renders sections layout with play-on-tap albums and grid s
 
   const albumItem = nav.navigation.lists[0].items[0];
   assert.equal(albumItem.type, 'song');
-  assert.equal(albumItem.service, 'volfav');
+  assert.equal(albumItem.service, 'volumio_favs');
   assert.deepEqual(decodePlayUri(albumItem.uri), {
     targetUri: 'albums://Artist/Album%20One',
     service: 'mpd'

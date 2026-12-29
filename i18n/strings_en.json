@@ -1,5 +1,5 @@
 {
-  "PLUGIN_TITLE": "All Favorites (VolFav)",
+  "PLUGIN_TITLE": "Volumio Favs",
   "GENERAL_SECTION": "Display & Playback",
   "SAVE": "Save",
   "APPLY": "Apply Changes",
@@ -11,7 +11,7 @@
   "LAYOUT_FLAT": "Flat Combined List",
   "LAYOUT_FOLDERS": "Sub-folders (Albums / Webradio / Songs)",
   "ALBUM_TAP_ACTION": "Album Tap Action",
-  "ALBUM_TAP_ACTION_DOC": "What happens when you tap an album or USB folder inside All Favorites.",
+  "ALBUM_TAP_ACTION_DOC": "What happens when you tap an album or USB folder inside Volumio Favs.",
   "TAP_PLAY": "Play Entire Album Immediately",
   "TAP_BROWSE": "Open Album Tracklist",
   "SORT_ORDER": "Sort Order",

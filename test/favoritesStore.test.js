@@ -15,7 +15,7 @@ const {
 } = require('../lib/favoritesStore');
 
 function makeTempEnv() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volfav-store-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volumio-favs-store-'));
   const favouritesDir = path.join(root, 'favourites');
   const playlistDir = path.join(root, 'playlist');
   const configDir = path.join(root, 'config');

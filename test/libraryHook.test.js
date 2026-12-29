@@ -27,7 +27,7 @@ function makeKewMock() {
 }
 
 test('LibraryHook decorates mpd albums/USB folders and intercepts album favourites cleanly', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volfav-hook-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volumio-favs-hook-'));
   const store = new FavoritesStore({
     favouritesDir: path.join(root, 'fav'),
     playlistDir: path.join(root, 'pl'),
@@ -141,13 +141,13 @@ test('LibraryHook decorates mpd albums/USB folders and intercepts album favourit
     assert.equal(albumsNavAfter.navigation.lists[0].items[0].favourite, true);
     assert.equal(albumsNavAfter.navigation.lists[0].items[0].favorite, true);
 
-    // Removing album unstars it; removing from inside volfav play URI also unstars it.
+    // Removing album unstars it; removing from inside volumio_favs play URI also unstars it.
     await playListManager.removeFromFavourites('', 'mpd', albumItem.uri);
     assert.equal(store.isStarred(albumItem.uri), false);
     await playListManager.removeFromFavourites(
       '',
-      'volfav',
-      'music_service/volfav/play?target=music-library%2FUSB%2Fmuziekpi&svc=mpd'
+      'volumio_favs',
+      'music_service/volumio_favs/play?target=music-library%2FUSB%2Fmuziekpi&svc=mpd'
     );
     assert.equal(store.isStarred(usbFolderItem.uri), false);
     await playListManager.removeFromFavourites('', 'mpd', songItem.uri);

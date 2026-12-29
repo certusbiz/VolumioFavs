@@ -48,7 +48,7 @@ async function invokeRoute(server, method, url, bodyObj, extraHeaders = {}) {
 }
 
 test('WebManagerServer serves UI, browses library, and stars/unstars albums', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volfav-web-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'volumio-favs-web-'));
   const store = new FavoritesStore({
     favouritesDir: path.join(root, 'fav'),
     playlistDir: path.join(root, 'pl'),
@@ -90,7 +90,7 @@ test('WebManagerServer serves UI, browses library, and stars/unstars albums', as
     assert.equal(htmlRes.status, 200);
     assert.equal(htmlRes.headers['X-Content-Type-Options'], 'nosniff');
     assert.equal(htmlRes.headers['X-Frame-Options'], 'SAMEORIGIN');
-    assert.match(htmlRes.text, /VolFav/);
+    assert.match(htmlRes.text, /VolumioFavs/);
 
     const browseRes = await invokeRoute(server, 'GET', '/api/browse?uri=albums%3A%2F%2F');
     assert.equal(browseRes.status, 200);

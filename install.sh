@@ -1,9 +1,9 @@
 #!/bin/bash
 
-echo "Installing VolFav (All Favorites) plugin..."
+echo "Installing VolumioFavs (volumio_favs) plugin..."
 
-PLUGIN_DIR="/data/plugins/music_service/volfav"
-DATA_DIR="/data/configuration/music_service/volfav"
+PLUGIN_DIR="/data/plugins/music_service/volumio_favs"
+DATA_DIR="/data/configuration/music_service/volumio_favs"
 
 mkdir -p "$DATA_DIR"
 chown -R volumio:volumio "$DATA_DIR"

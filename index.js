@@ -42,7 +42,7 @@ function unwrapSelectValue(val, fallback) {
   return val !== undefined && val !== null ? val : fallback;
 }
 
-class ControllerVolfav {
+class ControllerVolumioFavs {
   constructor(context) {
     this.context = context;
     this.commandRouter = this.context.coreCommand;
@@ -99,7 +99,7 @@ class ControllerVolfav {
   getSettings() {
     const rawPort = this.config.get('webManagerPort');
     return {
-      browseTitle: this.config.get('browseTitle') || 'All Favorites',
+      browseTitle: this.config.get('browseTitle') || 'Volumio Favs',
       layoutMode: this.config.get('layoutMode') || 'sections',
       albumTapAction: this.config.get('albumTapAction') || 'play',
       sortOrder: this.config.get('sortOrder') || 'alpha',
@@ -116,14 +116,14 @@ class ControllerVolfav {
   }
 
   addToBrowseSources() {
-    const title = this.config.get('browseTitle') || 'All Favorites';
+    const title = this.config.get('browseTitle') || 'Volumio Favs';
     this.currentBrowseTitle = title;
     this.commandRouter.volumioAddToBrowseSources({
       name: title,
       uri: ROOT_URI,
       plugin_type: 'music_service',
-      plugin_name: 'volfav',
-      albumart: '/albumart?sourceicon=music_service/volfav/assets/icon.svg'
+      plugin_name: 'volumio_favs',
+      albumart: '/albumart?sourceicon=music_service/volumio_favs/assets/icon.svg'
     });
   }
 
@@ -135,14 +135,14 @@ class ControllerVolfav {
   }
 
   refreshBrowseSourceTitle() {
-    const nextTitle = this.config.get('browseTitle') || 'All Favorites';
+    const nextTitle = this.config.get('browseTitle') || 'Volumio Favs';
     if (this.currentBrowseTitle && this.currentBrowseTitle !== nextTitle) {
       this.commandRouter.volumioUpdateToBrowseSources(this.currentBrowseTitle, {
         name: nextTitle,
         uri: ROOT_URI,
         plugin_type: 'music_service',
-        plugin_name: 'volfav',
-        albumart: '/albumart?sourceicon=music_service/volfav/assets/icon.svg'
+        plugin_name: 'volumio_favs',
+        albumart: '/albumart?sourceicon=music_service/volumio_favs/assets/icon.svg'
       });
       this.currentBrowseTitle = nextTitle;
     }
@@ -218,7 +218,7 @@ class ControllerVolfav {
       this.webManager.start().then(
         () => defer.resolve(),
         (err) => {
-          this.logger.error(`[volfav] Failed to start Web Manager: ${err.message}`);
+          this.logger.error(`[volumio_favs] Failed to start Web Manager: ${err.message}`);
           defer.resolve();
         }
       );
@@ -234,7 +234,7 @@ class ControllerVolfav {
     this.webManager = null;
     const defer = libQ.defer();
     server.stop().then(() => defer.resolve(), (err) => {
-      this.logger.error(`[volfav] Error stopping Web Manager: ${err.message}`);
+      this.logger.error(`[volumio_favs] Error stopping Web Manager: ${err.message}`);
       defer.resolve();
     });
     return defer.promise;
@@ -248,7 +248,7 @@ class ControllerVolfav {
       const nav = buildNavigation(curUri, favorites, settings);
       defer.resolve(nav);
     } catch (err) {
-      this.logger.error(`[volfav] handleBrowseUri error for ${curUri}: ${err.message}`);
+      this.logger.error(`[volumio_favs] handleBrowseUri error for ${curUri}: ${err.message}`);
       defer.reject(err);
     }
     return defer.promise;
@@ -258,7 +258,7 @@ class ControllerVolfav {
     const defer = libQ.defer();
     const decoded = decodePlayUri(uri);
     if (!decoded) {
-      defer.reject(new Error(`Invalid VolFav explode URI: ${uri}`));
+      defer.reject(new Error(`Invalid VolumioFavs explode URI: ${uri}`));
       return defer.promise;
     }
 
@@ -272,12 +272,12 @@ class ControllerVolfav {
       Promise.resolve(result).then(
         (tracks) => defer.resolve(Array.isArray(tracks) ? tracks : [tracks].filter(Boolean)),
         (err) => {
-          this.logger.error(`[volfav] explodeUri failed for ${decoded.targetUri}: ${err.message}`);
+          this.logger.error(`[volumio_favs] explodeUri failed for ${decoded.targetUri}: ${err.message}`);
           defer.reject(err);
         }
       );
     } catch (err) {
-      this.logger.error(`[volfav] explodeUri exception: ${err.message}`);
+      this.logger.error(`[volumio_favs] explodeUri exception: ${err.message}`);
       defer.reject(err);
     }
     return defer.promise;
@@ -377,8 +377,8 @@ class ControllerVolfav {
         defer.resolve(uiconf);
       })
       .catch((err) => {
-        this.logger.error(`[volfav] getUIConfig failed: ${err}`);
-        defer.reject(new Error('Failed to load VolFav UI config'));
+        this.logger.error(`[volumio_favs] getUIConfig failed: ${err}`);
+        defer.reject(new Error('Failed to load VolumioFavs UI config'));
       });
 
     return defer.promise;
@@ -403,9 +403,9 @@ class ControllerVolfav {
 
   saveGeneralSettings(data) {
     const browseTitle =
-      String(data.browseTitle || 'All Favorites')
+      String(data.browseTitle || 'Volumio Favs')
         .trim()
-        .slice(0, 80) || 'All Favorites';
+        .slice(0, 80) || 'Volumio Favs';
     const layoutMode = unwrapSelectValue(data.layoutMode, 'sections');
     const albumTapAction = unwrapSelectValue(data.albumTapAction, 'play');
     const sortOrder = unwrapSelectValue(data.sortOrder, 'alpha');
@@ -416,7 +416,7 @@ class ControllerVolfav {
     this.config.set('sortOrder', sortOrder);
 
     this.refreshBrowseSourceTitle();
-    this.commandRouter.pushToastMessage('success', 'All Favorites', 'Display & playback settings saved');
+    this.commandRouter.pushToastMessage('success', 'Volumio Favs', 'Display & playback settings saved');
     return libQ.resolve();
   }
 
@@ -435,7 +435,7 @@ class ControllerVolfav {
     this.config.set('hookNativeLibraryMenus', Boolean(data.hookNativeLibraryMenus));
 
     this.syncLibraryHook();
-    this.commandRouter.pushToastMessage('success', 'All Favorites', 'Favorite source settings saved');
+    this.commandRouter.pushToastMessage('success', 'Volumio Favs', 'Favorite source settings saved');
     return libQ.resolve();
   }
 
@@ -445,7 +445,7 @@ class ControllerVolfav {
     if (!Number.isInteger(parsedPort) || parsedPort < 1024 || parsedPort > 65535) {
       this.commandRouter.pushToastMessage(
         'error',
-        'All Favorites',
+        'Volumio Favs',
         'Web Manager port must be an integer between 1024 and 65535'
       );
       return libQ.resolve();
@@ -455,7 +455,7 @@ class ControllerVolfav {
     this.config.set('webManagerPort', parsedPort);
 
     return this.syncWebManager().then(() => {
-      this.commandRouter.pushToastMessage('success', 'All Favorites', 'Web Manager settings saved');
+      this.commandRouter.pushToastMessage('success', 'Volumio Favs', 'Web Manager settings saved');
     });
   }
 
@@ -468,7 +468,7 @@ class ControllerVolfav {
       if (!isValidAlbumOrFolderUri(addUri)) {
         this.commandRouter.pushToastMessage(
           'error',
-          'All Favorites',
+          'Volumio Favs',
           'URI must start with albums://, artists://, genres://, or music-library/'
         );
         return libQ.resolve();
@@ -490,13 +490,13 @@ class ControllerVolfav {
     }
 
     if (actions.length === 0) {
-      this.commandRouter.pushToastMessage('info', 'All Favorites', 'Nothing changed');
+      this.commandRouter.pushToastMessage('info', 'Volumio Favs', 'Nothing changed');
     } else {
-      this.commandRouter.pushToastMessage('success', 'All Favorites', actions.join(' & '));
+      this.commandRouter.pushToastMessage('success', 'Volumio Favs', actions.join(' & '));
     }
 
     return libQ.resolve();
   }
 }
 
-module.exports = ControllerVolfav;
+module.exports = ControllerVolumioFavs;

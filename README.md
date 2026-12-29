@@ -1,6 +1,6 @@
-# VolFav — All Favorites for Volumio 4
+# VolumioFavs (`volumio_favs`) for Volumio 4
 
-A Volumio 4 (Bookworm) `music_service` plugin that combines **favorite local/NAS albums, library folders, webradio stations, and songs** into a single top-level **All Favorites** entry in Volumio's Browse menu.
+A Volumio 4 (Bookworm) `music_service` plugin that combines **favorite local/NAS albums, library folders, webradio stations, and songs** into a single top-level **Volumio Favs** entry in Volumio's Browse menu.
 
 ## Features
 - **One-stop Browse Folder:** Shows favorite albums/library folders, webradio stations (`radio-favourites` + `my-web-radio`), and starred songs (`favourites`) together.
@@ -16,10 +16,10 @@ A Volumio 4 (Bookworm) `music_service` plugin that combines **favorite local/NAS
 Targeted at Volumio 4 (Bookworm) with local/NAS MPD music libraries and Web Radio. Tracks from streaming plugins appear if those plugins write to Volumio's local `/data/favourites/favourites` list.
 
 ## Installation on Volumio 4
-Enable SSH on your Volumio device (`http://<volumio-ip>/dev`), copy or unzip `volfav.zip`, and run:
+Enable SSH on your Volumio device (`http://<volumio-ip>/dev`), copy `volumio_favs.zip`, and run:
 
 ```bash
-mkdir -p /tmp/volfav && python3 -m zipfile -e volfav.zip /tmp/volfav && cd /tmp/volfav && volumio plugin install
+mkdir -p /tmp/volumio_favs && python3 -m zipfile -e volumio_favs.zip /tmp/volumio_favs && cd /tmp/volumio_favs && volumio plugin install
 ```
 
 ## Development & Tests
