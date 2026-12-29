@@ -1,0 +1,6 @@
+node_modules/
+volfav.zip
+command.txt
+.DS_Store
+*.log
+npm-debug.log*

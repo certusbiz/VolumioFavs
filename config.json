@@ -1,0 +1,54 @@
+{
+  "browseTitle": {
+    "type": "string",
+    "value": "All Favorites"
+  },
+  "layoutMode": {
+    "type": "string",
+    "value": "sections"
+  },
+  "albumTapAction": {
+    "type": "string",
+    "value": "play"
+  },
+  "sortOrder": {
+    "type": "string",
+    "value": "alpha"
+  },
+  "includeStarredAlbums": {
+    "type": "boolean",
+    "value": true
+  },
+  "includeFavoriteRadios": {
+    "type": "boolean",
+    "value": true
+  },
+  "includeMyWebRadios": {
+    "type": "boolean",
+    "value": true
+  },
+  "includeFavoriteSongs": {
+    "type": "boolean",
+    "value": true
+  },
+  "syncPlaylistEnabled": {
+    "type": "boolean",
+    "value": true
+  },
+  "syncPlaylistName": {
+    "type": "string",
+    "value": "Favorite Albums"
+  },
+  "hookNativeLibraryMenus": {
+    "type": "boolean",
+    "value": true
+  },
+  "webManagerEnabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "webManagerPort": {
+    "type": "number",
+    "value": 3099
+  }
+}

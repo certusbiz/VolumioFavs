@@ -1,0 +1,34 @@
+{
+  "name": "volfav",
+  "version": "1.0.0",
+  "description": "Unified Favorites folder combining starred albums, USB folders, webradio stations, and songs in one Volumio Browse source",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "rm -f volfav.zip && zip -r volfav.zip package.json index.js config.json UIConfig.json install.sh uninstall.sh README.md LICENSE assets i18n lib"
+  },
+  "author": "VolFav",
+  "license": "MIT",
+  "volumio_info": {
+    "prettyName": "All Favorites",
+    "plugin_type": "music_service",
+    "icon": "fa-star",
+    "architectures": [
+      "armhf",
+      "amd64"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "details": "Combines favorite local/NAS albums, library folders, webradio stations, and songs into a single top-level Browse folder, and adds Add/Remove Favorites to album menus.",
+    "changelog": "1.0.0 - Initial Volumio 4 release with unified Browse source, Music Library 3-dot Favorites hook, playlist sync, and cover-art Web Manager."
+  },
+  "engines": {
+    "node": ">=20",
+    "volumio": ">=0"
+  },
+  "dependencies": {
+    "kew": "^0.7.0",
+    "v-conf": "^1.4.0"
+  }
+}

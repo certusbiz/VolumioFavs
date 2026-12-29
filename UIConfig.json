@@ -1,0 +1,269 @@
+{
+  "page": {
+    "label": "TRANSLATE.PLUGIN_TITLE"
+  },
+  "sections": [
+    {
+      "id": "general_settings",
+      "element": "section",
+      "label": "TRANSLATE.GENERAL_SECTION",
+      "icon": "fa-star",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/volfav",
+        "method": "saveGeneralSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "browseTitle",
+          "layoutMode",
+          "albumTapAction",
+          "sortOrder"
+        ]
+      },
+      "content": [
+        {
+          "id": "browseTitle",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.BROWSE_TITLE",
+          "doc": "TRANSLATE.BROWSE_TITLE_DOC",
+          "value": "All Favorites"
+        },
+        {
+          "id": "layoutMode",
+          "element": "select",
+          "label": "TRANSLATE.LAYOUT_MODE",
+          "doc": "TRANSLATE.LAYOUT_MODE_DOC",
+          "value": {
+            "value": "sections",
+            "label": "TRANSLATE.LAYOUT_SECTIONS"
+          },
+          "options": [
+            {
+              "value": "sections",
+              "label": "TRANSLATE.LAYOUT_SECTIONS"
+            },
+            {
+              "value": "flat",
+              "label": "TRANSLATE.LAYOUT_FLAT"
+            },
+            {
+              "value": "folders",
+              "label": "TRANSLATE.LAYOUT_FOLDERS"
+            }
+          ]
+        },
+        {
+          "id": "albumTapAction",
+          "element": "select",
+          "label": "TRANSLATE.ALBUM_TAP_ACTION",
+          "doc": "TRANSLATE.ALBUM_TAP_ACTION_DOC",
+          "value": {
+            "value": "play",
+            "label": "TRANSLATE.TAP_PLAY"
+          },
+          "options": [
+            {
+              "value": "play",
+              "label": "TRANSLATE.TAP_PLAY"
+            },
+            {
+              "value": "browse",
+              "label": "TRANSLATE.TAP_BROWSE"
+            }
+          ]
+        },
+        {
+          "id": "sortOrder",
+          "element": "select",
+          "label": "TRANSLATE.SORT_ORDER",
+          "doc": "TRANSLATE.SORT_ORDER_DOC",
+          "value": {
+            "value": "alpha",
+            "label": "TRANSLATE.SORT_ALPHA"
+          },
+          "options": [
+            {
+              "value": "alpha",
+              "label": "TRANSLATE.SORT_ALPHA"
+            },
+            {
+              "value": "recent",
+              "label": "TRANSLATE.SORT_RECENT"
+            },
+            {
+              "value": "native",
+              "label": "TRANSLATE.SORT_NATIVE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source_settings",
+      "element": "section",
+      "label": "TRANSLATE.SOURCES_SECTION",
+      "icon": "fa-music",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/volfav",
+        "method": "saveSourceSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "includeStarredAlbums",
+          "includeFavoriteRadios",
+          "includeMyWebRadios",
+          "includeFavoriteSongs",
+          "syncPlaylistEnabled",
+          "syncPlaylistName",
+          "hookNativeLibraryMenus"
+        ]
+      },
+      "content": [
+        {
+          "id": "includeStarredAlbums",
+          "element": "switch",
+          "label": "TRANSLATE.INCLUDE_STARRED_ALBUMS",
+          "doc": "TRANSLATE.INCLUDE_STARRED_ALBUMS_DOC",
+          "value": true
+        },
+        {
+          "id": "includeFavoriteRadios",
+          "element": "switch",
+          "label": "TRANSLATE.INCLUDE_FAVORITE_RADIOS",
+          "doc": "TRANSLATE.INCLUDE_FAVORITE_RADIOS_DOC",
+          "value": true
+        },
+        {
+          "id": "includeMyWebRadios",
+          "element": "switch",
+          "label": "TRANSLATE.INCLUDE_MY_WEB_RADIOS",
+          "doc": "TRANSLATE.INCLUDE_MY_WEB_RADIOS_DOC",
+          "value": true
+        },
+        {
+          "id": "includeFavoriteSongs",
+          "element": "switch",
+          "label": "TRANSLATE.INCLUDE_FAVORITE_SONGS",
+          "doc": "TRANSLATE.INCLUDE_FAVORITE_SONGS_DOC",
+          "value": true
+        },
+        {
+          "id": "syncPlaylistEnabled",
+          "element": "switch",
+          "label": "TRANSLATE.SYNC_PLAYLIST_ENABLED",
+          "doc": "TRANSLATE.SYNC_PLAYLIST_ENABLED_DOC",
+          "value": true
+        },
+        {
+          "id": "syncPlaylistName",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.SYNC_PLAYLIST_NAME",
+          "doc": "TRANSLATE.SYNC_PLAYLIST_NAME_DOC",
+          "value": "Favorite Albums"
+        },
+        {
+          "id": "hookNativeLibraryMenus",
+          "element": "switch",
+          "label": "TRANSLATE.HOOK_LIBRARY_MENUS",
+          "doc": "TRANSLATE.HOOK_LIBRARY_MENUS_DOC",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "web_manager_settings",
+      "element": "section",
+      "label": "TRANSLATE.WEB_MANAGER_SECTION",
+      "icon": "fa-globe",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/volfav",
+        "method": "saveWebManagerSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SAVE",
+        "data": [
+          "webManagerEnabled",
+          "webManagerPort"
+        ]
+      },
+      "content": [
+        {
+          "id": "webManagerEnabled",
+          "element": "switch",
+          "label": "TRANSLATE.WEB_MANAGER_ENABLED",
+          "doc": "TRANSLATE.WEB_MANAGER_ENABLED_DOC",
+          "value": false
+        },
+        {
+          "id": "webManagerPort",
+          "element": "input",
+          "type": "number",
+          "label": "TRANSLATE.WEB_MANAGER_PORT",
+          "doc": "TRANSLATE.WEB_MANAGER_PORT_DOC",
+          "value": 3099
+        },
+        {
+          "id": "openWebManagerButton",
+          "element": "button",
+          "label": "TRANSLATE.OPEN_WEB_MANAGER",
+          "doc": "TRANSLATE.WEB_MANAGER_URL_DOC",
+          "onClick": {
+            "type": "openUrl",
+            "url": "http://volumio.local:3099"
+          }
+        }
+      ]
+    },
+    {
+      "id": "manual_album_manager",
+      "element": "section",
+      "label": "TRANSLATE.ALBUM_MANAGER_SECTION",
+      "icon": "fa-folder-open",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/volfav",
+        "method": "manageAlbumsFromSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.APPLY",
+        "data": [
+          "addAlbumUri",
+          "removeAlbumUri"
+        ]
+      },
+      "content": [
+        {
+          "id": "addAlbumUri",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.ADD_ALBUM_URI",
+          "doc": "TRANSLATE.ADD_ALBUM_URI_DOC",
+          "value": ""
+        },
+        {
+          "id": "removeAlbumUri",
+          "element": "select",
+          "label": "TRANSLATE.REMOVE_ALBUM_SELECT",
+          "doc": "TRANSLATE.REMOVE_ALBUM_SELECT_DOC",
+          "value": {
+            "value": "",
+            "label": "TRANSLATE.NONE_SELECTED"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "TRANSLATE.NONE_SELECTED"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
