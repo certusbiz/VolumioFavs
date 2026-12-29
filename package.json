@@ -7,8 +7,12 @@
     "test": "node --test test/*.test.js",
     "package": "rm -f volumio_favs.zip && zip -r volumio_favs.zip package.json index.js config.json UIConfig.json install.sh uninstall.sh README.md LICENSE assets i18n lib"
   },
-  "author": "VolumioFavs Contributors",
+  "author": "CertusBiz",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CertusBiz/VolumioFavs.git"
+  },
   "volumio_info": {
     "prettyName": "Volumio Favs",
     "plugin_type": "music_service",
